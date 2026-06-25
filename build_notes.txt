@@ -33,9 +33,6 @@ ln -s ~/emacs/.emacs ~/.emacs
 ---------------------
 # Post-emacs setup
 
-# for vterm
-sudo apt install -y cmake libtool libtool-bin
-
 # copilot.el
 install node via https://nodejs.org/en/download/package-manager
 M-x copilot-install-server

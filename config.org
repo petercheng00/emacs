@@ -28,11 +28,11 @@ Using ~bind-key*~ will force precedence over keybinds from a mode map.
   (bind-key "C-c i" 'consult-imenu)
   (bind-key "C-c r" 'replace-string)
   (bind-key "C-c v" 'vundo)
-  (bind-key "C-c x" 'my/ghostel-next-or-new)
+  (bind-key* "C-c x" 'my/ghostel-next-or-new)
 
   (bind-key "C-c C-g" 'deadgrep)
   (bind-key "C-c C-r" 'query-replace)
-  (bind-key "C-c C-x" (lambda () (interactive) (ghostel t)))
+  (bind-key* "C-c C-x" (lambda () (interactive) (ghostel t)))
 
   (bind-key "C-x b" 'consult-buffer)
   (bind-key "C-x g" 'magit-status)
@@ -96,6 +96,8 @@ Using ~bind-key*~ will force precedence over keybinds from a mode map.
   (use-package ghostel
     :ensure t
     :config
+    (setq ghostel-max-scrollback 100000000)
+    (setq ghostel-readonly-fast-exit nil)
     (add-hook 'ghostel-mode-hook (lambda () (display-line-numbers-mode 0))))
 
   (require 'seq)
